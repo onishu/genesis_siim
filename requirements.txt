@@ -1,0 +1,6 @@
+# PyTorch は Genesis より先に、CUDA 12.6 のホイールを入れる。
+# このマシンのドライバは 565 なので、CUDA 12.8 のホイールは使わない。
+#   python -m pip install torch==2.9.1+cu126 --index-url https://download.pytorch.org/whl/cu126
+genesis-world==1.5.0
+imageio
+imageio-ffmpeg
