@@ -29,9 +29,11 @@ HOME_Q = np.array([0.0, 0.0, 0.0, -1.57079, 0.0, 1.57079, -0.7853])
 REACH_Q = np.array([0.4, -0.35, 0.2, -1.2, 0.3, 1.7, 0.2])
 ARM_JOINTS = tuple(f"fr3v2_joint{i}" for i in range(1, 8))
 
-OVERVIEW_TARGET = (0.45, 0.0, 0.28)
-OVERVIEW_LEFT = (0.05, 0.90, 1.05)
-OVERVIEW_RIGHT = (0.05, -0.90, 1.05)
+# mujoco_sim/fr3_sim/duo.py と同じ。頭部サイトの +X がレンズ前方。
+HEAD_POS = (0.0424638, -0.014113, 0.030814 + 0.167 + 0.223526)
+HEAD_LOOK = (0.35, -0.014, 0.15)
+FRONT_POS = (2.20, 0.0, 1.20)
+FRONT_LOOK = (0.40, 0.0, 0.45)
 WRIST_POS = (0.045, 0.0, 0.04)
 WRIST_LOOK = (0.0, 0.0, 0.145)
 
@@ -95,12 +97,8 @@ def main() -> None:
         grippers[name].attach(arms[name], "fr3v2_link8", pos=(0.0, 0.0, 0.0), quat=(1.0, 0.0, 0.0, 0.0))
 
     cameras = {
-        "overview_left": scene.add_camera(
-            res=(640, 480), pos=OVERVIEW_LEFT, lookat=OVERVIEW_TARGET, fov=42, GUI=False
-        ),
-        "overview_right": scene.add_camera(
-            res=(640, 480), pos=OVERVIEW_RIGHT, lookat=OVERVIEW_TARGET, fov=42, GUI=False
-        ),
+        "head": scene.add_camera(res=(640, 480), pos=HEAD_POS, lookat=HEAD_LOOK, fov=57, GUI=False),
+        "front": scene.add_camera(res=(640, 480), pos=FRONT_POS, lookat=FRONT_LOOK, fov=55, GUI=False),
         "left_wrist": scene.add_camera(
             res=(640, 480), pos=(0.0, 0.0, 0.2), lookat=(0.0, 0.0, 0.0), fov=58, GUI=False
         ),
